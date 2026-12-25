@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tillstone</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Tillstone is an open source plugin that lets a shop with its own BTCPay Server take XLM, USDC and EURC on Stellar.">
+<meta name="referrer" content="no-referrer">
+<meta property="og:title" content="Tillstone">
+<meta property="og:description" content="Take Stellar payments in your own BTCPay Server. Open source, on testnet for now.">
+<meta property="og:url" content="https://3emshh.github.io/tillstone-site/">
+<meta property="og:image" content="https://3emshh.github.io/tillstone-site/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:Inter;src:url(inter-regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url(inter-semibold.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{color-scheme:light;--deep:#22302f;--mid:#2f423e;--sand:#f0e4d1;--amber:#e39b4b;--ink:#1d2827;--soft:#51605d;--paper:#fff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+section,header,footer{padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin-inline:auto}
+h1,h2,h3{font-weight:600;line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,4.6vw,56px)}h2{font-size:clamp(28px,3.2vw,40px)}h3{font-size:20px;line-height:1.3;letter-spacing:-.01em}
+p{margin:0;max-width:62ch}a{color:inherit;text-underline-offset:3px}
+img,video{max-width:100%;display:block}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:6px}
+header{background:var(--deep);color:var(--sand)}
+header .in{display:flex;align-items:center;gap:10px 24px;padding-block:14px;flex-wrap:wrap}
+header .name{display:flex;align-items:center;gap:10px;font-weight:600;font-size:21px;text-decoration:none;margin-right:auto}
+header .name img{width:40px;height:40px;border-radius:9px}
+nav{display:flex;gap:4px 20px;flex-wrap:wrap}nav a{padding-block:10px;font-size:16px;text-decoration:none}nav a:hover{text-decoration:underline}
+.hero{background:var(--deep);color:var(--sand);padding-block:clamp(24px,4vw,56px) clamp(36px,5vw,72px)}
+.hero .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,64px);align-items:center}
+.hero p{margin-top:20px;font-size:19px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.b{display:inline-flex;align-items:center;min-height:48px;padding:10px 22px;border-radius:12px;font:600 17px Inter,system-ui,sans-serif;text-decoration:none;border:2px solid var(--amber);background:var(--amber);color:var(--ink);cursor:pointer}
+.b.q{background:none;color:var(--sand);border-color:#7d8f89}.b:hover{filter:brightness(1.08)}
+.hero .s{font-size:15px;margin-top:18px;color:#cfc6b6}
+.walk{background:var(--sand);color:var(--ink);border-radius:20px;padding:14px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{flex:1 1 auto;min-height:44px;border:0;border-radius:10px;background:none;font:600 15px Inter,system-ui,sans-serif;color:var(--ink);cursor:pointer;padding:8px 12px}
+.tabs button[aria-selected=true]{background:var(--deep);color:var(--sand)}
+.stage{height:clamp(300px,34vw,430px);margin-top:12px;background:#f3f5f4;border-radius:12px;display:grid;place-items:center;overflow:hidden;padding:10px;container-type:size}
+.shot{position:relative;width:min(100cqw,calc(100cqh*var(--r)));aspect-ratio:var(--r)}
+.shot img{width:100%;height:100%;border-radius:8px}
+.hot{position:absolute;transform:translate(-50%,-50%);border:3px solid var(--amber);border-radius:12px;background:rgba(227,155,75,.14);cursor:pointer;padding:0;animation:p 1.6s ease-in-out infinite}
+@keyframes p{50%{box-shadow:0 0 0 9px rgba(227,155,75,.28)}}
+.say{min-height:5.2em;padding:14px 6px 4px;font-size:17px}.say a{font-weight:600}
+.ctl{display:flex;align-items:center;gap:12px;justify-content:space-between;padding:4px}
+.ctl button{min-height:44px;min-width:92px;border-radius:10px;border:2px solid var(--deep);background:none;color:var(--ink);font:600 15px Inter,system-ui,sans-serif;cursor:pointer}
+.ctl #next{background:var(--deep);color:var(--sand)}.ctl button:disabled{opacity:.35;cursor:default}
+.ctl span{font-size:15px;color:#4a4a40}
+.lab{font-size:14px;color:#4a4a40;padding:8px 6px 2px}
+.film{background:var(--amber);padding-block:clamp(36px,5vw,72px)}
+.film .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.3fr);gap:clamp(20px,3vw,48px);align-items:center}
+.film .cr{font-size:.88rem;opacity:.85}.film .cr a{color:inherit}.film video{width:100%;aspect-ratio:16/9;border-radius:16px;background:var(--deep)}
+.film p{margin-top:16px}
+.why,.run,.lim{padding-block:clamp(44px,6vw,88px)}
+.why .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3.5vw,56px);margin-top:36px}
+.why .g p{margin-top:10px;color:var(--soft)}
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:18px;align-items:center;margin-top:36px;background:var(--deep);color:var(--sand);border-radius:20px;padding:clamp(20px,3vw,40px);text-align:center}
+.flow b{display:block;font-size:clamp(22px,2.6vw,34px);letter-spacing:-.02em;line-height:1.2}.flow span{font-size:16px;color:#d6ccba}.flow i{color:var(--amber);font-style:normal;font-size:34px;line-height:1}
+.run{background:var(--deep);color:var(--sand)}
+.run .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(28px,4vw,64px);margin-top:32px}
+.run p{margin-top:10px}.run .b{margin-top:20px}
+.code{position:relative;margin-top:18px;background:#16201f;border-radius:14px;padding:18px}
+pre{margin:0;overflow-x:auto;font:15px/1.7 ui-monospace,Menlo,Consolas,monospace;padding-bottom:6px}
+.code button{margin-top:10px;min-height:44px;border-radius:10px;border:2px solid #7d8f89;background:none;color:var(--sand);font:600 15px Inter,system-ui,sans-serif;padding:6px 18px;cursor:pointer}
+.lim{background:var(--sand)}
+.lim .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(20px,4vw,64px)}
+.lim ul{margin:0;padding:0;list-style:none}.lim li{padding:16px 0;border-top:1px solid #cdbfa6}.lim li:first-child{border-top:0;padding-top:4px}
+footer{background:var(--deep);color:#d6ccba;padding-block:36px;font-size:15px}footer p+p{margin-top:12px}footer p{max-width:90ch}
+@media(max-width:900px){.hero .in,.film .in,.run .g,.lim .in{grid-template-columns:minmax(0,1fr)}.why .g{grid-template-columns:minmax(0,1fr)}.stage{height:clamp(300px,62vw,430px)}.flow{grid-template-columns:1fr}.flow i{transform:rotate(90deg)}}
+@media(max-width:480px){.say{min-height:7.4em}}
+@media(prefers-reduced-motion:reduce){.hot{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="in">
+<a class="name" href="#top"><img src="logo.svg" alt="" width="40" height="40">Tillstone</a>
+<nav aria-label="Main"><a href="#video">Video</a><a href="#run">Run it</a><a href="#limits">Limits</a><a href="https://github.com/3emshh/tillstone">GitHub</a></nav>
+</div></header>
+<main id="top">
+<section class="hero"><div class="in">
+<div>
+<h1>Take Stellar payments in your own BTCPay Server</h1>
+<p>Tillstone is an open source plugin for shops that run BTCPay Server. Customers pay in XLM, USDC or EURC, and the money goes straight into the shop's own Stellar account.</p>
+<div class="btns"><a class="b" href="https://codespaces.new/3emshh/tillstone?quickstart=1">Run the demo in your browser</a><a class="b q" href="https://github.com/3emshh/tillstone">See the code</a></div>
+<p class="s">The demo opens in GitHub Codespaces. You need a GitHub account. It uses testnet, so no real money.</p>
+</div>
+<div class="walk" id="walk" aria-label="Click through a real testnet payment">
+<div class="tabs" role="tablist" aria-label="Choose a story"></div>
+<div class="stage"></div>
+<p class="say" aria-live="polite"></p>
+<div class="ctl"><button id="back" type="button">Back</button><span id="count"></span><button id="next" type="button">Next</button></div>
+<p class="lab">Screenshots of real testnet payments. This isn't a live checkout.</p>
+<noscript><p>These steps need JavaScript. The video below shows the same thing.</p></noscript>
+</div>
+</div></section>
+
+<section class="film" id="video"><div class="in">
+<div><h2>Watch it work in 99 seconds</h2><p>A payment, a payment that goes wrong, and a refund. All of it ran on Stellar testnet on 25 December 2026.</p><p>The screens are real recordings. The moving amounts, the memo cards and the cursor are animation. Some pauses are shortened, and the voice is synthetic.</p><p class="cr">Music: "Inspired" by Kevin MacLeod (<a href="https://incompetech.com">incompetech.com</a>), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, edited for this video.</p><p><a href="https://youtu.be/e4AZI2-8CuM">Watch it on YouTube</a></p></div>
+<video controls preload="none" playsinline poster="poster.webp" src="demo.mp4">Your browser can't play this video.</video>
+</div></section>
+
+<section class="why"><div class="in">
+<h2>The customer pays what they have, the shop gets what it asked for</h2>
+<div class="flow"><div><span>The customer sends</span><b>0.5584249 XLM</b></div><i aria-hidden="true">→</i><div><span>In the same payment</span><b>Stellar converts it</b></div><i aria-hidden="true">→</i><div><span>The shop receives</span><b>1 USDC</b></div></div>
+<div class="g">
+<div><h3>It sits in the checkout you have</h3><p>Shops that use BTCPay Server for Bitcoin don't need a second system. XLM, USDC and EURC show up as extra ways to pay.</p></div>
+<div><h3>A forgotten memo isn't lost money</h3><p>On Stellar, a memo says which invoice a payment is for. People forget it. Tillstone lists those payments with the reason, and you link each one to its invoice.</p></div>
+<div><h3>Your key stays in your wallet</h3><p>Tillstone only needs your public address. You sign a refund yourself in the Varial browser wallet. It never asks for a secret key.</p></div>
+</div>
+</div></section>
+
+<section class="run" id="run"><div class="in">
+<h2>Try it yourself</h2>
+<div class="g">
+<div><h3>In your browser</h3><p>Open the codespace and run <code>bash demo/codespace.sh</code> in the terminal. You get a test shop, two invoices and the commands that pay them.</p><a class="b" href="https://codespaces.new/3emshh/tillstone?quickstart=1">Open in Codespaces</a></div>
+<div><h3>On your own computer</h3><p>You need git and Docker with Docker Compose.</p>
+<div class="code"><pre id="cmd" tabindex="0" aria-label="Commands">git clone https://github.com/3emshh/tillstone.git
+cd tillstone
+docker compose -f demo/docker-compose.yml run --rm testpayer setup</pre><button type="button" id="copy">Copy</button></div></div>
+</div></div></section>
+
+<section class="lim" id="limits"><div class="in">
+<h2>What it can't do yet</h2>
+<ul>
+<li>Payments have only been tested on testnet, and there has been no security review. Please don't use it with real money.</li>
+<li>No shop uses it yet.</li>
+<li>A refund in XLM was tested with the real Varial extension. Refunds in USDC or EURC with it were not, and neither was scanning the QR code with a phone.</li>
+<li>Payments made by a smart contract aren't picked up by themselves. You have to link them by hand.</li>
+<li>The rest is in the <a href="https://github.com/3emshh/tillstone/blob/main/docs/how-it-works.md#not-done-yet">full list on GitHub</a>.</li>
+</ul></div></section>
+</main>
+<footer><div class="in">
+<p><a href="https://github.com/3emshh/tillstone">Source code</a>, MIT license. Found a problem? Read how to <a href="https://github.com/3emshh/tillstone/blob/main/SECURITY.md">report it</a>.</p>
+<p>Independent software. It isn't affiliated with, sponsored or endorsed by the Stellar Development Foundation, BTCPay Server or Circle. "Stellar" is a trademark of the Stellar Development Foundation. This page has no cookies and no tracking.</p>
+</div></footer>
+<script>
+{
+const X='https://stellar.expert/explorer/testnet/tx/';
+// Every step: image, width, height, alt text, caption, [text, link], [button centre x%, y%, w%, h%, name]
+const S={
+'Pay':[
+['pay1',860,940,'Checkout asking for 1 USDC','The invoice asks for 1 USDC. This customer only has XLM.'],
+['pay2',860,760,'Lower half of the checkout with the button Pay with Varial','Click Pay with Varial. The checkout already says that XLM is fine too.',0,[50,70.8,76,11,'Pay with Varial']],
+['pay3',686,816,'Varial wallet asking to confirm the transaction','The wallet shows the network, the fee and the memo. Confirm it.',0,[72,89.7,44,11.5,'Confirm']],
+['pay4',860,940,'Checkout that says Invoice Paid','About six seconds later the invoice is paid.'],
+['pay5',1300,360,'Row in the shop with 0.5584249 XLM paid with and 1 USDC paid','The shop sees both sides: the customer paid with 0.5584249 XLM, and exactly 1 USDC came in. Testnet has its own prices.'],
+['pay6',1500,990,'The transaction on the public Stellar ledger','The same payment on the public ledger.',['Open the transaction',X+'dbb12345626c5f8dc7d7eef0db87d198c07d3863f5253f97e7143eca8ec9ee9b']]],
+'Forgotten memo':[
+['memo1',1800,760,'Page with a payment without an invoice, reason: no memo','8.4703151 XLM came in without a memo. Tillstone lists it here and says why. Click Link to an invoice.',0,[86.7,89.7,17,15,'Link to an invoice']],
+['memo2',1560,1240,'Payment and invoice next to each other','The payment on the left, the invoice on the right. The amounts match, so link them.',0,[16.2,92,29,8,'Link payment to invoice']],
+['memo3',1700,880,'Invoice with the state Settled','BTCPay Server marks the invoice as settled.',['Open the transaction',X+'501204376607cd6be7f983794203cd1c3b3f50724d56471bd13f7fce1012a30e']]],
+'Refund':[
+['ref1',1220,1400,'Refund form with 2 XLM filled in','The address is filled in already. The shop sends back 2 of the 8.47 XLM.',0,[18.7,94.1,33,7.5,'Continue with Varial']],
+['ref2',1220,1500,'Overview of the refund before signing','Check what leaves your wallet and where it goes. A refund can\'t be undone.',0,[19.2,93.6,34,7,'Sign and send refund']],
+['ref3',686,816,'Varial wallet asking to confirm the refund','You sign it in your own wallet.',0,[72,89.7,44,11.5,'Confirm']],
+['ref4',1700,900,'Refund with the status completed','The refund is done, and 6.47 XLM can still be refunded.',['Open the transaction',X+'e2b73e043e2077839e597494c8e6c35d2560b37e6f68a1e0eef01e63f21845ee']]]};
+const $=q=>document.querySelector(q),K=Object.keys(S),tabs=$('.tabs'),stage=$('.stage'),say=$('.say');let k=K[0],n=0;
+K.forEach((t,i)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.id='tab'+i;b.setAttribute('role','tab');b.onclick=()=>{k=t;n=0;draw()};tabs.append(b)});
+tabs.onkeydown=e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;const i=(K.indexOf(k)+d+K.length)%K.length;k=K[i];n=0;draw();tabs.children[i].focus()};
+function go(d){const i=K.indexOf(k);if(n+d>=S[k].length){k=K[(i+1)%K.length];n=0}else n=Math.max(0,n+d);draw()}
+function draw(){const [f,w,h,alt,txt,link,hot]=S[k][n];
+[...tabs.children].forEach((b,i)=>{b.setAttribute('aria-selected',K[i]===k);b.tabIndex=K[i]===k?0:-1});
+const s=document.createElement('div');s.className='shot';s.style.setProperty('--r',w/h);const im=new Image(w,h);im.src='img/'+f+'.webp';im.alt=alt;s.append(im);
+if(hot){const b=document.createElement('button');b.type='button';b.className='hot';b.setAttribute('aria-label',hot[4]);b.style.cssText=`left:${hot[0]}%;top:${hot[1]}%;width:${hot[2]}%;height:${hot[3]}%`;b.onclick=()=>go(1);s.append(b)}
+stage.replaceChildren(s);say.textContent=txt+' ';if(link){const a=document.createElement('a');a.href=link[1];a.textContent=link[0];say.append(a)}
+$('#count').textContent=`Screenshot ${n+1} of ${S[k].length}`;$('#back').disabled=!n;$('#next').textContent=n+1<S[k].length?'Next':'Next story';
+const x=S[k][n+1];if(x)new Image().src='img/'+x[0]+'.webp'}
+$('#next').onclick=()=>go(1);$('#back').onclick=()=>go(-1);draw();
+$('#copy').onclick=async e=>{const b=e.target;try{await navigator.clipboard.writeText($('#cmd').textContent);b.textContent='Copied'}catch{getSelection().selectAllChildren($('#cmd'));b.textContent='Selected, press Ctrl+C'}setTimeout(()=>b.textContent='Copy',2000)};
+}
+</script>
+</body>
+</html>
